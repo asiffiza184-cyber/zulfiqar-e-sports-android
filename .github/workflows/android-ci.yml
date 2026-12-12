@@ -167,6 +167,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Assemble app and instrumentation APKs
         run: ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Upload debug APK immediately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zulfiqar-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
       - name: Run minimum-API Android emulator tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
