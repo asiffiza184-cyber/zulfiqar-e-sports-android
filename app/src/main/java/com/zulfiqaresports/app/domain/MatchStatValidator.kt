@@ -7,16 +7,16 @@ object MatchStatValidator {
     const val MAX_ELIMINATION_NUMBER = 48
     const val KILL_POINTS_PER_KILL = 1
     const val BOOYAH_BONUS_POINTS = 2
-    private const val LEGACY_MAX_DAMAGE = 999_999
-    private const val LEGACY_MAX_SURVIVAL_SECONDS = 86_400
+    const val MAX_DAMAGE = 999_999
+    const val MAX_SURVIVAL_SECONDS = 86_400
 
     /** Validation only for historical database compatibility. */
     @Deprecated("Legacy historical field; not used by current scoring")
-    fun requireDamage(value: Int?) { require(value == null || value in 0..LEGACY_MAX_DAMAGE) { "Historical damage value is out of range." } }
+    fun requireDamage(value: Int?) { require(value == null || value in 0..MAX_DAMAGE) { "Historical damage value is out of range." } }
 
     /** Validation only for historical database compatibility. */
     @Deprecated("Legacy historical field; not used by current scoring")
-    fun requireSurvivalSeconds(value: Int?) { require(value == null || value in 0..LEGACY_MAX_SURVIVAL_SECONDS) { "Historical survival value is out of range." } }
+    fun requireSurvivalSeconds(value: Int?) { require(value == null || value in 0..MAX_SURVIVAL_SECONDS) { "Historical survival value is out of range." } }
 
     fun requireKills(value: Int?) {
         require(value == null || value in 0..MAX_KILLS) {
