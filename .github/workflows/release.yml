@@ -1,0 +1,93 @@
+name: Release signing and verification
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+# Production signing secrets are only available in the protected "release" environment.
+# Configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
+# ANDROID_KEY_PASSWORD as environment secrets. Never commit them.
+
+jobs:
+  release:
+    name: Build optimized release APK
+    runs-on: ubuntu-latest
+    environment: release
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK
+        run: |
+          mkdir -p "$HOME/android-sdk/cmdline-tools"
+          curl -fsSL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q /tmp/cmdtools.zip -d /tmp
+          mv /tmp/cmdline-tools "$HOME/android-sdk/cmdline-tools/latest"
+          yes | "$HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$HOME/android-sdk" \
+            "platforms;android-37" "build-tools;36.0.0" "platform-tools"
+          echo "sdk.dir=$HOME/android-sdk" > local.properties
+          echo "ANDROID_HOME=$HOME/android-sdk" >> "$GITHUB_ENV"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build optimized release
+        run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
+        env:
+          GRADLE_OPTS: "-Xmx4g"
+
+      - name: Sign APK if secrets are present
+        id: sign
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          APK=app/build/outputs/apk/release/app-release-unsigned.apk
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "SIGNED=false" >> "$GITHUB_OUTPUT"
+            echo "UNSIGNED release candidate produced. Configure release environment secrets to sign."
+            cp "$APK" "$RUNNER_TEMP/Zulfiqar-E-Sports-UNSIGNED.apk"
+            exit 0
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > /tmp/keystore.jks
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign \
+            --ks /tmp/keystore.jks \
+            --ks-pass "pass:$KEYSTORE_PASS" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --key-pass "pass:$KEY_PASS" \
+            --out "$RUNNER_TEMP/Zulfiqar-E-Sports.apk" \
+            "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$RUNNER_TEMP/Zulfiqar-E-Sports.apk"
+          echo "SIGNED=true" >> "$GITHUB_OUTPUT"
+          rm -f /tmp/keystore.jks
+
+      - name: Generate checksums
+        run: |
+          cd "$RUNNER_TEMP"
+          for f in *.apk; do
+            [ -f "$f" ] && sha256sum "$f" | tee "$f.sha256"
+          done
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zulfiqar-release-artifacts
+          path: |
+            ${{ runner.temp }}/*.apk
+            ${{ runner.temp }}/*.sha256
+          retention-days: 30
