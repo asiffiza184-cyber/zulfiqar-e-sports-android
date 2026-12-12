@@ -22,7 +22,7 @@ scheduler = read("app/src/main/java/com/zulfiqaresports/app/security/backup/auto
 worker = read("app/src/main/java/com/zulfiqaresports/app/security/backup/auto/AutomaticBackupWorker.kt")
 backup_ui = read("app/src/main/java/com/zulfiqaresports/app/security/backup/BackupScreen.kt")
 
-check("WorkManager dependency pinned to 2.12.0", 'androidx.work:work-runtime-ktx:2.12.0' in build)
+check("WorkManager dependency pinned to 2.11.2", 'androidx.work:work-runtime-ktx:2.11.2' in build)
 check("Version code/name updated to 31 / 0.31.0-major-scoring", 'versionCode = 31' in build and 'versionName = "0.31.0-major-scoring"' in build)
 check("Work scheduling supports daily and weekly intervals", 'intervalHours == 24 || intervalHours == 168' in scheduler)
 check("Unique periodic work prevents duplicate schedules", 'enqueueUniquePeriodicWork' in scheduler)

@@ -62,6 +62,8 @@ jobs:
           python-version: '3.13'
       - name: Install asset validation dependency
         run: python -m pip install pillow
+      - name: Make gradlew executable
+        run: chmod +x gradlew
       - name: Set up Android SDK
         run: |
           mkdir -p "$HOME/android-sdk/cmdline-tools"
@@ -145,6 +147,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Make gradlew executable
+        run: chmod +x gradlew
       - name: Set up Android SDK
         run: |
           mkdir -p "$HOME/android-sdk/cmdline-tools"
