@@ -22,7 +22,7 @@ about = read("app/src/main/java/com/zulfiqaresports/app/ui/screens/AboutScreen.k
 settings = read("app/src/main/java/com/zulfiqaresports/app/ui/screens/SettingsScreen.kt")
 readme = read("README.md")
 
-check("Android minimum API remains 26 (Android 8.0+)", "minSdk = 26" in build)
+check("Android minimum API is 23 (Android 6.0+)", "minSdk = 23" in build)
 check("Phase 9 Android version name and code are aligned", 'versionName = "0.31.0-major-scoring"' in build and "versionCode = 31" in build)
 check("Server device registration uses Phase 9 app identity", '"0.31.0-major-scoring"' in main)
 check("About screen displays Phase 9 release", "v0.31.0-major-scoring" in about)

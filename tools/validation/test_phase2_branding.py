@@ -36,7 +36,7 @@ manifest_path = SRC / "AndroidManifest.xml"
 manifest = ET.parse(manifest_path).getroot()
 check("Application ID remains com.zulfiqaresports.app", 'applicationId = "com.zulfiqaresports.app"' in build)
 check("App version is 0.31.0-major-scoring / code 31", 'versionName = "0.31.0-major-scoring"' in build and "versionCode = 31" in build)
-check("Minimum supported Android API remains 26", "minSdk = 26" in build)
+check("Minimum supported Android API is 23", "minSdk = 23" in build)
 app_node = manifest.find("application")
 check("Manifest uses ZULFIQAR E SPORTS label", app_node is not None and app_node.get(ANDROID + "label") == "ZULFIQAR E SPORTS")
 check("Manifest references regular and round ZFQ launcher icons", app_node is not None and app_node.get(ANDROID + "icon") == "@mipmap/ic_launcher" and app_node.get(ANDROID + "roundIcon") == "@mipmap/ic_launcher_round")

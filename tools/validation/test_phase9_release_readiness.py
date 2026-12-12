@@ -32,7 +32,7 @@ check("Android release name and code are 0.31.0-major-scoring / 31", 'versionNam
 check("MainActivity registration advertises Phase 9 identity", '"0.31.0-major-scoring"' in main)
 check("About and Settings display Phase 9 identity", "v0.31.0-major-scoring" in about and "Version 0.31.0-major-scoring" in settings)
 check("Room schema is 10", 'version = 10' in read("app/src/main/java/com/zulfiqaresports/app/data/local/ZulfiqarDatabase.kt"))
-check("Minimum Android API remains 26", "minSdk = 26" in build)
+check("Minimum Android API is 23", "minSdk = 23" in build)
 check("Compile SDK 37 and target SDK 36 remain explicit", "compileSdk = 37" in build and "targetSdk = 36" in build)
 check("Gradle wrapper remains pinned to 9.7.0", "gradle-9.7.0-bin.zip" in read("gradle/wrapper/gradle-wrapper.properties"))
 check("Android Gradle Plugin remains pinned at 9.3.1", 'id("com.android.application") version "9.3.1"' in read("build.gradle.kts"))
