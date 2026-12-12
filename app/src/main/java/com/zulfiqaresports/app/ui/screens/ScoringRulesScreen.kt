@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zulfiqaresports.app.ui.components.SettingsPageHeader
+import com.zulfiqaresports.app.ui.screens.SettingsPageHeader
 import com.zulfiqaresports.app.ui.theme.ZfqColors
 
 /** Read-only rules page: the scoring formula is fixed and cannot be manually edited. */

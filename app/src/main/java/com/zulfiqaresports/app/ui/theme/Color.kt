@@ -1,5 +1,8 @@
 package com.zulfiqaresports.app.ui.theme
 
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 object ZfqColors {
@@ -15,3 +18,13 @@ object ZfqColors {
     val Subtle = Color(0xFF707987)
     val Green = Color(0xFF58B88B)
 }
+
+@Composable
+fun playerFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
+    focusedBorderColor = ZfqColors.Gold,
+    unfocusedBorderColor = ZfqColors.Border,
+    focusedLabelColor = ZfqColors.Gold,
+    cursorColor = ZfqColors.Gold,
+    focusedTextColor = ZfqColors.Text,
+    unfocusedTextColor = ZfqColors.Text
+)
